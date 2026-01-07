@@ -1,0 +1,98 @@
+// firestore.rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function hasRole(r) { return isSignedIn() && request.auth.token.role == r; }
+    function isAdmin() { return hasRole('admin'); }
+    function isHandyman() { return hasRole('handyman'); }
+    function isGuest() { return hasRole('guest'); }
+
+    // 🔸 Ny helper: anonym inloggning
+    function isAnon() {
+      return isSignedIn() &&
+             request.auth.token.firebase != null &&
+             request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    // Fälthjälpare
+    function noCreatedAtChange() {
+      return request.resource.data.createdAt == resource.data.createdAt;
+    }
+    function statusEscalatedToHandledOrCancelled() {
+      return resource.data.status != request.resource.data.status &&
+             request.resource.data.status in ['handled', 'cancelled'];
+    }
+    function isClaim() {
+      return resource.data.status == 'available' &&
+             request.resource.data.status == 'in_progress' &&
+             request.resource.data.assignedTo == request.auth.uid;
+    }
+
+    // ---- Bookings: synliga för admin, handyman, gäster, anonyma
+    // och publikt för dokument där status == 'available'
+    match /bookings/{docId} {
+      allow read  : if isAdmin() || isHandyman() || isGuest() || isAnon() ||
+                     (resource.data.status == 'available');
+      // createdAt ska inte kunna sättas av klienten
+      allow create: if isAdmin() && !("createdAt" in request.resource.data);
+      // Admin får uppdatera allt utom createdAt
+      allow update: if isAdmin() && noCreatedAtChange();
+      // Handyman får claima (available -> in_progress) med assignedTo = sig själv
+      allow update: if isHandyman() && noCreatedAtChange() && isClaim();
+      allow delete: if isAdmin();
+    }
+
+    // ---- Experts: offentligt läsbara, endast admin får skriva
+    match /experts/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---- CallSessions: alla får logga start, admin får uppdatera/ta bort
+    match /callSessions/{docId} {
+      allow create: if true;
+      allow read: if isAdmin();
+      // Tillåt samtalsinitieraren att lägga till rating och avsluta samtalet (ended/duration)
+      allow update: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.uid == resource.data.callerUid &&
+        // Får bara ändra rating, ended/duration och status -> 'ended'
+        request.resource.data.expertId == resource.data.expertId &&
+        request.resource.data.expertName == resource.data.expertName &&
+        request.resource.data.callerUid == resource.data.callerUid &&
+        request.resource.data.startedAt == resource.data.startedAt &&
+        request.resource.data.status in ['started', 'ended']
+      );
+      allow delete: if isAdmin();
+    }
+
+    // ---- Users/Credits: användaren får läsa sin egen credit-balans
+    match /users/{userId}/credits/{creditId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow write: if isAdmin(); // server (admin SDK) kringgår ändå regler
+    }
+
+    // ---- ExpertApplications: publik ansökan (skapa), endast admin/handyman läser
+    match /expertApplications/{docId} {
+      allow create: if isAdmin() || isHandyman() || isGuest() || isAnon();
+      allow read: if isAdmin() || isHandyman();
+      allow update, delete: if isAdmin();
+    }
+
+    // ---- Interests:
+    // Gäst/anonym får skapa intresse. Läsning begränsas till admin/handyman.
+    match /interests/{docId} {
+      allow read  : if isAdmin() || isHandyman();
+      allow create: if isAdmin() || isHandyman() || isGuest() || isAnon();
+      allow update: if isAdmin() || isHandyman();
+      allow delete: if isAdmin();
+    }
+
+    // Blocka allt annat
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

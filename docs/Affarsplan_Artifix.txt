@@ -1,0 +1,25 @@
+Affärsplan – Artifix
+Sammanfattning
+Artifix är en digital plattform som kopplar samman privatpersoner med hantverkare för snabb och betald rådgivning via telefon. Tjänsten eliminerar behovet av dyra hembesök för enklare frågor inom t.ex. el, VVS och snickeri. Hantverkare får en ny intäktskanal och exponering för framtida uppdrag.
+Affärsidé
+Artifix erbjuder enkel och direkt hantverksrådgivning via telefon, där kunden betalar per minut. Kunden väljer en tillgänglig expert i appen och kopplas direkt till samtal. Vid behov kan rådgivningen leda till en offert eller bokning av fysiskt uppdrag – vilket gör tjänsten till både rådgivningsplattform och jobbförmedling.
+Företagsinformation
+- Företagsnamn: Artifix AB - Grundare: Kristian Halfwordson - Bolagsform: Aktiebolag - Startår: 2025 - Säte: Sverige
+Marknad & Målgrupp
+Primära målgrupper: - Villaägare och bostadsrättsinnehavare - Hyresgäster i behov av snabba råd - BRF:er och fastighetsskötare - Seniora hemmafixare med begränsad fysisk förmåga  Marknadspotential: Marknaden för digitala on-demand-tjänster växer kraftigt. Konsumenter efterfrågar snabb hjälp utan krångel. Artifix fyller en lucka mellan DYI-forum och fysiska hantverksbesök.
+Marknadsföring & Kundanskaffning
+Strategi: - Målgruppsstyrd annonsering via Facebook, Instagram och Google - Lokala pilotkampanjer i utvalda orter - Samarbete med Veteranpoolen och influencers inom renovering - Prova-på-erbjudande (t.ex. 5 min gratis)
+Organisation & Team
+Artifix drivs initialt av grundaren. Apputveckling sker genom frilansare eller byrå. Yrkespersoner (snickare, elektriker etc.) ansluts som partners och får betalt per samtal.  Team idag: Kristian Halfwordson, grundare med bakgrund inom kunddialog, affärsutveckling och digitala verktyg inom energibranschen.  Plan för utökning: Teknisk medgrundare (React Native/Flutter) samt person med fokus på marknadstillväxt söks. Målet är att rekrytera dessa roller under de första månaderna.
+Ekonomi
+Uppskattade kostnader: - Apputveckling: 120 000 kr - Marknadsföring: 30 000 kr - Licenser, drift, support: 20 000 kr - Buffert: 30 000 kr Totalt lånebehov: 200 000 kr  Intäkter: - Användaren betalar t.ex. 15 kr/minut - Artifix tar 30 % provision (4,50 kr/min) - Vid 300 samtal/månad i snitt 10 min: 13 500 kr/mån i intäkt
+Vision
+Artifix ska bli den självklara plattformen för snabb hantverksrådgivning i Sverige, och på sikt erbjuda videosamtal, hembesöksbokning och abonnemangslösningar för BRF:er och fastighetsbolag.
+Scope för MVP
+MVP-versionen innehåller: - Expertkatalog med filter - Direkt samtalskoppling via mobilnummer - Enkel betalningslösning (ex. Stripe) - Betygssystem och återkoppling  Utvecklingstid: 4–6 månader för ett team på 2–3 personer.
+Hållbarhet
+Artifix minskar klimatpåverkan genom: - Färre onödiga bilresor för korta uppdrag - Nyttjande av seniora hantverkares kompetens - Förebyggande rådgivning för att minska fel och slöseri  Inkludering: Skapar nya arbetsmöjligheter för seniora och deltidsarbetande hantverkare.
+Behov från startup-program
+Artifix behöver hjälp med: - Matchning till medgrundare (tech + growth) - Coacher inom juridik, produkt och lansering - MVP-feedback och validering - Tillgång till early-stage investerare - KPI-uppsättning och konverteringstester
+Konceptmaterial
+- Mockup i Figma: Startskärm → Expert → Samtal - Storyboard: "Johan, 58 – råd om vägg" - 1-minutspitch i videoformat (kompletteras)
